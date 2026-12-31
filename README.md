@@ -1,4 +1,11 @@
 # BriefReady AI — Clarity Crew
+
+## Live Demo
+
+[Open BriefReady AI](https://briefready-ai-clarity-crew.streamlit.app/)
+
+The public app has been tested for request analysis, conflicting dates, and editing and copying the generated brief.
+
 Round 2 working prototype for CodeOfDuty. Paste a project message, review explicit and uncertain evidence, identify missing decisions, prioritize client questions, edit a draft and copy/download it.
 
 ## Quick start (Windows PowerShell in VS Code)
