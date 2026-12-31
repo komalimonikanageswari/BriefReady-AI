@@ -88,7 +88,7 @@ def analyze_rules(source: str) -> list[Item]:
     all_items: list[Item] = []
     for clause in clauses(source):
         # Split contrast/conjunctions when the following span expressly modifies a decision.
-        parts = re.split(r"\s+(?:but|however|whereas)\s+|(?:,\s*|\s+)(?=(?:maybe|perhaps|possibly|if possible|without|no need|not required)\b)", clause, flags=re.I)
+        parts = re.split(r"\s+(?:but|however|whereas)\s+|(?:,\s*|\s+)(?=(?:maybe|perhaps|possibly|without|no need)\b)", clause, flags=re.I)
         for part in parts:
             if not part.strip():
                 continue

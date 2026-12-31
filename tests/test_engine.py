@@ -90,3 +90,13 @@ def test_existing_asset_is_not_new_work():
     items=analyze_rules("We already have a website. We need a mobile app.")
     assert "website" not in checklist_text(items)
     assert "mobile app" in checklist_text(items)
+
+def test_suffix_condition_remains_uncertain():
+    items=analyze_rules("Develop a dashboard. Notifications if possible.")
+    assert any(i.value=="Notifications" and i.status=="Unclear" for i in items)
+    assert "Notifications" not in checklist_text(items)
+
+def test_suffix_exclusion_not_confirmed_deliverable():
+    items=analyze_rules("Build a dashboard. Online payments are not required.")
+    assert "dashboard" in checklist_text(items)
+    assert "payments" not in checklist_text(items).lower()
